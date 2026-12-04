@@ -176,10 +176,27 @@ function initBooking(){
     var fd=new FormData(form),g=function(k){return (fd.get(k)||'').toString().trim()};
     var dt=new Date(g('date')+'T00:00');
     var nice=dt.toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    var body='Hello Nqabs Woodwork Projects,\n\nI would like to request a consultation.\n\n'+
-      'Name: '+g('firstName')+' '+g('lastName')+'\nEmail: '+g('email')+'\nPhone: '+g('phone')+
-      '\nService: '+g('service')+'\nType: '+g('mode')+'\nPreferred date: '+nice+'\nPreferred time: '+g('time')+
-      '\n\nProject details:\n'+(g('description')||'(none provided)')+'\n\nSent from the Nqabs Woodwork Projects website.';
+    var body=[
+      'Hello Nqabs Woodwork Projects,',
+      '',
+      '*CONSULTATION REQUEST*',
+      '',
+      '*CLIENT DETAILS*',
+      'Name: '+g('firstName')+' '+g('lastName'),
+      'Phone: '+g('phone'),
+      'Email: '+g('email'),
+      '',
+      '*PROJECT DETAILS*',
+      'Service: '+g('service'),
+      'Description: '+(g('description')||'Not provided'),
+      '',
+      '*PREFERRED APPOINTMENT*',
+      'Date: '+nice,
+      'Time: '+g('time'),
+      'Consultation type: '+g('mode'),
+      '',
+      'Please let me know if this time is available.'
+    ].join('\n');
     var whatsappUrl='https://wa.me/27635486839?text='+encodeURIComponent(body);
     $('#confirmDate').textContent=nice;$('#confirmTime').textContent=g('time')+' · '+g('mode');
     $('#sendWhatsApp').href=whatsappUrl;
