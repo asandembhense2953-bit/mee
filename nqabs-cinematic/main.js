@@ -151,7 +151,7 @@ function initQuotes(){
   go(0,true);
 }
 
-/* ---------- booking (opens email app, honest flow) ---------- */
+/* ---------- booking (opens a prefilled WhatsApp request) ---------- */
 function initBooking(){
   var form=$('#consultationForm');if(!form)return;
   var date=$('#bDate'),time=$('#bTime'),note=$('#bookNote');
@@ -176,13 +176,15 @@ function initBooking(){
     var fd=new FormData(form),g=function(k){return (fd.get(k)||'').toString().trim()};
     var dt=new Date(g('date')+'T00:00');
     var nice=dt.toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    var body='Hello NQABS Built-ins Services,\n\nI would like to book a consultation.\n\n'+
+    var body='Hello Nqabs Woodwork Projects,\n\nI would like to request a consultation.\n\n'+
       'Name: '+g('firstName')+' '+g('lastName')+'\nEmail: '+g('email')+'\nPhone: '+g('phone')+
       '\nService: '+g('service')+'\nType: '+g('mode')+'\nPreferred date: '+nice+'\nPreferred time: '+g('time')+
-      '\n\nProject details:\n'+(g('description')||'(none provided)')+'\n\nSent from the NQABS website.';
+      '\n\nProject details:\n'+(g('description')||'(none provided)')+'\n\nSent from the Nqabs Woodwork Projects website.';
+    var whatsappUrl='https://wa.me/27635486839?text='+encodeURIComponent(body);
     $('#confirmDate').textContent=nice;$('#confirmTime').textContent=g('time')+' · '+g('mode');
+    $('#sendWhatsApp').href=whatsappUrl;
     $('#successModal').classList.remove('hidden');
-    location.href='mailto:njabuloasande43@gmail.com?subject='+encodeURIComponent('Consultation request: '+g('service'))+'&body='+encodeURIComponent(body);
+    window.open(whatsappUrl,'_blank','noopener');
   });
   $('#closeModal').addEventListener('click',function(){$('#successModal').classList.add('hidden');form.reset();note.textContent=''});
 }

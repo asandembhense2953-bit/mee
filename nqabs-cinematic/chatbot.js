@@ -1,17 +1,17 @@
 (function(){
 'use strict';
 var BIZ={
-  name:'NQABS Built-ins Services',phone:'073 572 6119',tel:'+27735726119',email:'njabuloasande43@gmail.com',
-  hours:'Monday to Friday, 9AM to 6PM',since:2010,fee:'R1 000',
+  name:'Nqabs Woodwork Projects',phone:'+27 63 548 6839',
+  location:'Uitval Closer Settlement, South Africa',
   services:['Kitchen cupboards','Walk-in wardrobes','TV stands','Floating beds','Shoe racks','Home office setups','Bookshelf units','Walk-in pantries']
 };
 var A=function(h,t){return '<a href="'+h+'">'+t+'</a>'};
-var CALL=A('tel:'+BIZ.tel,BIZ.phone),MAIL=A('mailto:'+BIZ.email,BIZ.email),BOOK=A('#booking-form','booking form');
+var CALL=A('https://wa.me/27635486839',BIZ.phone),BOOK=A('#booking-form','booking form');
 var KB=[
  {k:['hello','hi','hey','good morning','good afternoon','sawubona','howzit'],a:'Hello! I can answer questions about our services, process, consultations and warranty. What would you like to know?'},
- {k:['price','cost','how much','quote','rand','pricing','expensive','afford','budget'],a:'Every project is priced to your room, materials and finish, so we quote after the consultation. Pricing is transparent and flexible payment options are available. The consultation fee is '+BIZ.fee+', fully credited toward your project. Start with the '+BOOK+'.'},
- {k:['fee','consultation fee','deposit'],a:'The consultation fee is '+BIZ.fee+' and it is fully credited toward your project if you go ahead with us.'},
- {k:['book','booking','appointment','consultation','schedule','reserve'],a:'Booking takes a minute: pick a date and time, share your details and send. Use the '+BOOK+' and your email app opens with everything filled in. We then reply to confirm your slot.'},
+ {k:['price','cost','how much','quote','rand','pricing','expensive','afford','budget'],a:'Prices depend on the project, measurements, materials and finish. Share your project details through the '+BOOK+' and the team can discuss a quote with you. There is no consultation fee.'},
+ {k:['fee','consultation fee','deposit'],a:'There is no consultation fee. Use the '+BOOK+' to send your preferred date, time and project details to us on WhatsApp.'},
+ {k:['book','booking','appointment','consultation','schedule','reserve'],a:'Use the '+BOOK+' to choose a preferred date and time and share your project details. Your request opens in WhatsApp; review it and press send. The studio will reply to confirm your slot.'},
  {k:['service','offer','make','build','do you do','products','what do you'],a:'We design and fit: '+BIZ.services.join(', ')+'. Anything else custom is possible too, just ask.'},
  {k:['kitchen','cupboard'],a:'Kitchen cupboards are one of our most popular builds: cut to your exact walls and corners in solid timber and premium boards. See examples under '+A('#portfolio','Work')+'.'},
  {k:['wardrobe','closet','walk-in','walk in'],a:'Our walk-in wardrobes are planned around how you dress and store things: drawers, hanging space, shelving and lighting, all fitted to your room.'},
@@ -28,15 +28,15 @@ var KB=[
  {k:['process','steps','how does it work','how it work'],a:'Four steps: 1) Consultation, 2) Design with 3D visualisation, 3) Crafting in our workshop, 4) Installation and a final quality inspection.'},
  {k:['virtual','online','video','zoom','remote'],a:'Yes. You can choose an on-site visit or a virtual video consultation when you book.'},
  {k:['prepare','bring','need ready','measurement'],a:'Have room measurements, photos of the space, inspiration images, your budget and a list of must-haves ready.'},
- {k:['reschedule','cancel','change date'],a:'You can reschedule up to 24 hours before your appointment without penalty. Call '+CALL+' or email '+MAIL+'.'},
- {k:['hours','open','close','when are you','time do you'],a:'We are open '+BIZ.hours+'. Please note we are closed on weekends.'},
- {k:['where','location','address','area','durban','service area','come to'],a:'We are based in South Africa. For on-site visits, tell us your suburb when you book and we will confirm we cover your area. Virtual consultations work anywhere.'},
- {k:['contact','phone','call','number','whatsapp','email','reach'],a:'Call '+CALL+' or email '+MAIL+'. We are available '+BIZ.hours+'.'},
- {k:['experience','years','how old','since','about','who are you'],a:BIZ.name+' is a joinery studio working since '+BIZ.since+': 15+ years, 400+ homes fitted, and a 10-year warranty on every build.'},
+ {k:['reschedule','cancel','change date'],a:'To reschedule or change your date, message us on WhatsApp at '+CALL+'.'},
+ {k:['hours','open','close','when are you','time do you'],a:'Our opening hours are not listed here. Message us on WhatsApp at '+CALL+' to check availability.'},
+ {k:['where','location','address','area','durban','service area','come to'],a:'Nqabs Woodwork Projects is based in '+BIZ.location+'. Contact us on WhatsApp to check availability for your area.'},
+ {k:['contact','phone','call','number','whatsapp','email','reach'],a:'Contact us on WhatsApp at '+CALL+'.'},
+ {k:['experience','years','how old','since','about','who are you'],a:BIZ.name+' offers custom woodwork and built-in furniture, including '+BIZ.services.join(', ')+'. We are based in '+BIZ.location+'.'},
  {k:['payment','pay','instalment','finance'],a:'We offer transparent pricing and flexible payment options. Discuss the schedule that suits you during your consultation.'},
  {k:['thank','thanks','ngiyabonga','cheers'],a:'You are welcome! Anything else I can help with?'}
 ];
-var FALLBACK='I am not sure about that one. You can reach the team on '+CALL+' or at '+MAIL+', or send a request through the '+BOOK+'.';
+var FALLBACK='I do not have that detail available. Message the team on WhatsApp at '+CALL+' or send your question through the '+BOOK+'.';
 var CHIPS=['Services','How much does it cost?','How do I book?','Warranty','Opening hours'];
 
 function answer(q){
@@ -46,7 +46,7 @@ function answer(q){
 }
 
 var root=document.createElement('div');root.className='sbot';
-root.innerHTML='<div class="sbot-win" role="dialog" aria-label="Chat with NQABS"><div class="sbot-head"><div><small>Ask us anything</small><b>NQABS Assistant</b></div><button class="sbot-x" aria-label="Close chat">&times;</button></div><div class="sbot-log" aria-live="polite"></div><div class="chips"></div><form class="sbot-form"><input type="text" placeholder="Type your question..." aria-label="Your question" autocomplete="off"><button type="button" class="sbot-mic" aria-label="Speak" hidden>&#127908;</button><button type="submit" aria-label="Send">&rarr;</button></form></div><button class="sbot-fab" aria-label="Open chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>';
+root.innerHTML='<div class="sbot-win" role="dialog" aria-label="Chat with Nqabs Woodwork Projects"><div class="sbot-head"><div><small>Ask us anything</small><b>Nqabs Assistant</b></div><button class="sbot-x" aria-label="Close chat">&times;</button></div><div class="sbot-log" aria-live="polite"></div><div class="chips"></div><form class="sbot-form"><input type="text" placeholder="Ask about our business..." aria-label="Your question" autocomplete="off"><button type="button" class="sbot-mic" aria-label="Speak" hidden>&#127908;</button><button type="submit" aria-label="Send">&rarr;</button></form></div><button class="sbot-fab" aria-label="Open business chatbot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3.5v2M8.5 6h7A4.5 4.5 0 0 1 20 10.5v4a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 14.5v-4A4.5 4.5 0 0 1 8.5 6z"/><path d="M9 11.5h.01M15 11.5h.01M9 15h6M2 11v3m20-3v3"/></svg></button>';
 document.body.appendChild(root);
 var log=root.querySelector('.sbot-log'),input=root.querySelector('input'),chips=root.querySelector('.chips'),mic=root.querySelector('.sbot-mic');
 
@@ -60,7 +60,7 @@ function reply(q){
   }else done(answer(q));
 }
 function ask(q){q=(q||'').trim();if(!q)return;add(q,true);reply(q)}
-function open(){root.classList.add('open');if(!log.children.length)add('Welcome to '+BIZ.name+'. Ask me about our services, the consultation, pricing or warranty.');input.focus()}
+function open(){root.classList.add('open');if(!log.children.length)add('Welcome to '+BIZ.name+'. Ask me about our services, location, pricing or how to request a consultation.');input.focus()}
 CHIPS.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){ask(c)});chips.appendChild(b)});
 root.querySelector('.sbot-fab').addEventListener('click',function(){root.classList.contains('open')?root.classList.remove('open'):open()});
 root.querySelector('.sbot-x').addEventListener('click',function(){root.classList.remove('open')});
