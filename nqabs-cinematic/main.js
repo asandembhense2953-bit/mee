@@ -151,64 +151,9 @@ function initQuotes(){
   go(0,true);
 }
 
-/* ---------- booking (opens a prefilled WhatsApp request) ---------- */
-function initBooking(){
-  var form=$('#consultationForm');if(!form)return;
-  var date=$('#bDate'),time=$('#bTime'),note=$('#bookNote');
-  var d=new Date();d.setDate(d.getDate()+1);
-  date.min=d.toISOString().slice(0,10);
-  for(var h=9;h<=17;h++){for(var m=0;m<60;m+=30){
-    if(h===17&&m>0)continue;
-    var v=('0'+h).slice(-2)+':'+('0'+m).slice(-2),o=document.createElement('option');o.value=o.textContent=v;time.appendChild(o);
-  }}
-  date.addEventListener('input',function(){
-    var day=new Date(date.value+'T00:00').getDay();
-    note.textContent=day===0?'We are closed on Sundays. Please pick another day.':'';
-  });
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var bad=false;
-    $$('input[required],select[required]',form).forEach(function(f){
-      var ok=f.value.trim()!==''&&(f.type!=='email'||/^\S+@\S+\.\S+$/.test(f.value));
-      f.classList.toggle('err',!ok);if(!ok)bad=true;
-    });
-    if(bad){note.textContent='Please complete the highlighted fields.';return}
-    var fd=new FormData(form),g=function(k){return (fd.get(k)||'').toString().trim()};
-    var dt=new Date(g('date')+'T00:00');
-    var nice=dt.toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    var body=[
-      'Hello Nqabs Woodwork Projects,',
-      '',
-      '*CONSULTATION REQUEST*',
-      '',
-      '*CLIENT DETAILS*',
-      'Name: '+g('firstName')+' '+g('lastName'),
-      'Phone: '+g('phone'),
-      'Email: '+g('email'),
-      '',
-      '*PROJECT DETAILS*',
-      'Service: '+g('service'),
-      'Description: '+(g('description')||'Not provided'),
-      '',
-      '*PREFERRED APPOINTMENT*',
-      'Date: '+nice,
-      'Time: '+g('time'),
-      'Consultation type: '+g('mode'),
-      '',
-      'Please let me know if this time is available.'
-    ].join('\n');
-    var whatsappUrl='https://wa.me/27635486839?text='+encodeURIComponent(body);
-    $('#confirmDate').textContent=nice;$('#confirmTime').textContent=g('time')+' · '+g('mode');
-    $('#sendWhatsApp').href=whatsappUrl;
-    $('#successModal').classList.remove('hidden');
-    window.open(whatsappUrl,'_blank','noopener');
-  });
-  $('#closeModal').addEventListener('click',function(){$('#successModal').classList.add('hidden');form.reset();note.textContent=''});
-}
-
 function init(){
   $('#yr').textContent=new Date().getFullYear();
-  initStory();initDust();initNav();initReveals();initLightbox();initFaq();initQuotes();initBooking();
+  initStory();initDust();initNav();initReveals();initLightbox();initFaq();initQuotes();
   addEventListener('load',function(){if(hasGsap)ScrollTrigger.refresh()});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
